@@ -165,6 +165,7 @@ textarea {
   left: 30px;
   width: 190px;
   max-width: min(22vw, 190px);
+  border-radius: 24%;
   filter: drop-shadow(0 16px 30px rgba(44, 36, 33, 0.07));
 }
 
@@ -2372,7 +2373,7 @@ textarea {
   }
 
   .hero__copy {
-    padding-top: 78px;
+    padding-top: 140px;
   }
 
   .hero__logo {
@@ -2510,7 +2511,7 @@ textarea {
   }
 
   .hero__copy {
-    padding-top: 74px !important;
+    padding-top: 140px !important;
   }
 
   .hero__logo {
