@@ -1,105 +1,289 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Reserver">
+  <meta name="apple-mobile-web-app-title" content="Reservation">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="theme-color" content="#f7efe8">
-  <title>Le Salon AS | Reserver</title>
-  <link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-  <link rel="apple-touch-icon-precomposed" href="./apple-touch-icon.png">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <style>
-    :root {
-      color-scheme: light;
-      --bg: #fbf6f1;
-      --panel: #fffaf7;
-      --line: rgba(185, 141, 112, 0.22);
-      --text: #2c2421;
-      --muted: #7d6a60;
-      --accent: #382821;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background:
-        linear-gradient(rgba(255, 252, 249, 0.72), rgba(255, 252, 249, 0.72)),
-        url("./entry-background.png") center / cover no-repeat;
-      color: var(--text);
-      font-family: "Georgia", "Times New Roman", serif;
-    }
-
-    .card {
-      width: min(560px, 100%);
-      padding: 40px 36px;
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      background: rgba(255, 250, 247, 0.9);
-      box-shadow: 0 20px 60px rgba(85, 57, 42, 0.12);
-      text-align: center;
-    }
-
-    img {
-      width: 116px;
-      height: 116px;
-      border-radius: 24px;
-      display: block;
-      margin: 0 auto 18px;
-    }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: 2rem;
-      font-weight: 400;
-    }
-
-    p {
-      margin: 0 0 14px;
-      color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.45;
-    }
-
-    a {
-      display: inline-block;
-      padding: 12px 20px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #fffaf7;
-      text-decoration: none;
-      font-size: 1rem;
-    }
-
-    .instagram-help {
-      margin: 16px 0 0;
-      font-size: 0.78rem;
-      line-height: 1.45;
-    }
-  </style>
+  <title>Le Salon AS | Reservation</title>
+  <link rel="icon" type="image/svg+xml" href="apple-touch-icon.png">
+  <link rel="shortcut icon" href="apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="apple-touch-icon-precomposed" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Italiana&family=Parisienne&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="card">
-    <img src="./apple-touch-icon.png" alt="Logo Le Salon AS">
-    <h1>Reserver</h1>
-    <p>Pour enregistrer ce lien sur la page d'accueil de votre telephone, choisissez partager, puis sur ecran d'accueil.</p>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero__glow hero__glow--left"></div>
+      <div class="hero__glow hero__glow--right"></div>
+      <div class="hero__content">
+        <img class="hero__logo" src="apple-touch-icon.png" alt="Logo Le Salon AS">
+        <div class="hero__copy">
+          <p class="eyebrow">Reservation en ligne</p>
+          <h1>Vos creneaux beaute, visibles en un coup d'oeil</h1>
+          <p class="hero__text">
+            Selectionnez une prestation, consultez les disponibilites sur 4 semaines
+            et reservez directement votre rendez-vous en toute simplicite.
+          </p>
+          <div class="hero__section-nav" role="tablist" aria-label="Navigation des sections">
+            <button class="hero__section-btn is-active" type="button" data-section="prestations" aria-selected="true">Prestations - Reservations</button>
+            <button class="hero__section-btn" type="button" data-section="beforeafter" aria-selected="false">Avant / Apres</button>
+            <button class="hero__section-btn" type="button" data-section="reviews" aria-selected="false">Avis clientes</button>
+            <button class="hero__section-btn" type="button" data-section="faq" aria-selected="false">Questions frequentes</button>
+            <button class="hero__section-btn" type="button" data-section="about" aria-selected="false">A propos du salon</button>
+          </div>
+        </div>
+      </div>
+    </header>
     <a
-      href="https://script.google.com/macros/s/AKfycbxRKXxLqL31MD7NFGHHs6xXdJppFivaqYckAAaJv1dUxSLybiufng0q_gl5J_TGqDVl/exec"
+      class="location-banner"
+      href="https://www.google.com/maps?q=42.554911637547356,9.450543942896791"
       target="_blank"
       rel="noopener noreferrer"
-    >Ouvrir Reservation</a>
-    <p class="instagram-help">Depuis Instagram, si la reservation ne s'ouvre pas, touchez les trois points en haut a droite puis choisissez <strong>Ouvrir dans le navigateur</strong>.</p>
-  </main>
+      aria-label="Ouvrir l'adresse du salon dans Google Maps"
+    >
+      <span class="location-banner__pin">GPS</span>
+      <span class="location-banner__text">
+        <strong>25 route de casa rossa, lieu dit ajercaja, 20290 Borgo</strong>
+        <span>Ouvrir l'itineraire Google Maps</span>
+      </span>
+    </a>
+
+    <section id="clientSectionBeforeafter" class="client-section panel panel--content-block" aria-hidden="true">
+      <div class="section-heading">
+        <p class="section-heading__kicker">Resultats</p>
+        <h2>Avant / Apres</h2>
+      </div>
+      <div id="beforeAfterList" class="content-cards content-cards--beforeafter">
+        <article class="content-card">
+          <p class="content-card__text">Les realisations visibles depuis l'espace admin apparaitront ici automatiquement.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="clientSectionReviews" class="client-section panel panel--content-block" aria-hidden="true">
+      <div class="section-heading">
+        <p class="section-heading__kicker">Avis</p>
+        <h2>Avis clientes</h2>
+      </div>
+      <div class="content-cards content-cards--reviews">
+        <article class="content-card">
+          <p class="content-card__rating">5/5</p>
+          <p class="content-card__text">Tres professionnelle, douce et minutieuse. Le resultat est toujours magnifique et tient tres bien dans le temps.</p>
+          <p class="content-card__author">Melanie B.</p>
+        </article>
+        <article class="content-card">
+          <p class="content-card__rating">5/5</p>
+          <p class="content-card__text">Premier rendez-vous pour une pose cil a cil et je suis ravie. Le rendu est naturel, propre et met vraiment le regard en valeur.</p>
+          <p class="content-card__author">Camille R.</p>
+        </article>
+        <article class="content-card">
+          <p class="content-card__rating">5/5</p>
+          <p class="content-card__text">Salon agreable, tres bon accueil et surtout un vrai souci du detail. Je recommande sans hesitation.</p>
+          <p class="content-card__author">Laura P.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="clientSectionFaq" class="client-section panel panel--content-block" aria-hidden="true">
+      <div class="section-heading">
+        <p class="section-heading__kicker">Questions</p>
+        <h2>Questions frequentes</h2>
+      </div>
+      <div class="content-faq">
+        <article>
+          <strong>Combien de temps tient une pose ?</strong>
+          <p>La tenue varie selon le cycle naturel du cil et l'entretien, mais un remplissage regulier permet de conserver un resultat harmonieux.</p>
+        </article>
+        <article>
+          <strong>Comment venir au rendez-vous ?</strong>
+          <p>L'ideal est de venir sans maquillage sur les yeux pour gagner du temps et optimiser la tenue de la prestation.</p>
+        </article>
+        <article>
+          <strong>Comment annuler ou modifier un rendez-vous ?</strong>
+          <p>Toute annulation ou modification doit etre faite directement par telephone.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="clientSectionAbout" class="client-section panel panel--content-block" aria-hidden="true">
+      <div class="section-heading">
+        <p class="section-heading__kicker">Salon</p>
+        <h2>A propos du salon</h2>
+      </div>
+      <div class="content-banner content-banner--text">
+        <p>Bienvenue au Salon AS, votre espace beaute dedie a la mise en valeur de votre regard.</p>
+        <p>Specialisee dans les extensions de cils, je vous accueille dans un cadre chaleureux et cocooning, avec une attention particuliere portee a chaque detail.</p>
+        <p>Mon objectif : vous offrir un resultat elegant, naturel et adapte a votre regard, tout en vous faisant passer un agreable moment de detente. 🤎</p>
+        <p>Au plaisir de vous recevoir au Salon AS !</p>
+      </div>
+    </section>
+
+    <section id="clientSectionPrestations" class="client-section client-section--stack is-active" aria-hidden="false">
+      <section class="panel panel--content-block panel--mobile-hidden">
+        <div class="section-heading">
+          <p class="section-heading__kicker">Guide</p>
+          <h2>Bien choisir sa prestation</h2>
+        </div>
+        <div class="content-cards">
+          <article class="content-card">
+            <h3>Cil a cil</h3>
+            <p>Ideal si tu recherches un effet naturel, elegant et discret au quotidien.</p>
+          </article>
+          <article class="content-card">
+            <h3>2D</h3>
+            <p>Parfait pour apporter un peu plus de densite tout en gardant un resultat fin et raffine.</p>
+          </article>
+          <article class="content-card">
+            <h3>3D</h3>
+            <p>Concu pour un regard plus intense, plus fourni et plus glamour.</p>
+          </article>
+          <article class="content-card">
+            <h3>Rehaussement</h3>
+            <p>La solution ideale si tu veux sublimer tes cils naturels sans extension.</p>
+          </article>
+        </div>
+      </section>
+
+      <main class="layout">
+        <section class="panel panel--prestations">
+          <div class="section-heading">
+            <p class="section-heading__kicker">Prestations</p>
+            <h2>Carte du salon</h2>
+          </div>
+          <div id="servicesList" class="services-list"></div>
+        </section>
+
+        <div class="right-column">
+          <section class="panel panel--booking">
+            <div class="section-heading">
+              <p class="section-heading__kicker">Reservation</p>
+              <h2>Choisir un creneau</h2>
+            </div>
+
+            <div class="booking-summary">
+              <div>
+                <span class="label">Prestation selectionnee</span>
+                <strong id="selectedServiceName">Aucune prestation selectionnee</strong>
+              </div>
+              <div>
+                <span class="label">Duree</span>
+                <strong id="selectedServiceDuration">-</strong>
+              </div>
+              <div>
+                <span class="label">Tarif</span>
+                <strong id="selectedServicePrice">-</strong>
+              </div>
+            </div>
+
+            <div class="calendar-toolbar">
+              <button id="prevWeekBtn" class="nav-btn" type="button" aria-label="Semaine precedente">&larr;</button>
+              <div>
+                <p class="label">Fenetre de reservation</p>
+                <strong id="calendarTitle">Semaine</strong>
+              </div>
+              <button id="nextWeekBtn" class="nav-btn" type="button" aria-label="Semaine suivante">&rarr;</button>
+            </div>
+
+            <div class="rules">
+              <span>Minimum 3 jours avant</span>
+              <span>Maximum 4 semaines</span>
+              <span>Annulation par telephone uniquement</span>
+            </div>
+
+            <p id="dataModeNotice" class="data-mode-notice"></p>
+
+            <div id="calendarGrid" class="calendar-grid"></div>
+          </section>
+
+          <section class="panel panel--form">
+            <div class="section-heading">
+              <div class="section-heading__row">
+                <p class="section-heading__kicker">Reservation cliente</p>
+                <a
+                  class="section-heading__link"
+                  href="https://www.google.com/maps?q=42.554911637547356,9.450543942896791"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GPS Le Salon
+                </a>
+              </div>
+              <h2>Finaliser le rendez-vous</h2>
+            </div>
+
+            <form id="bookingForm" class="booking-form">
+              <div class="honeypot-field" aria-hidden="true">
+                <label>
+                  <span>Site web</span>
+                  <input type="text" id="clientWebsite" name="clientWebsite" tabindex="-1" autocomplete="off">
+                </label>
+              </div>
+              <div class="booking-form__split-fields">
+                <label>
+                  <span>Nom <strong class="required-mark">*</strong></span>
+                  <input type="text" id="clientLastName" name="clientLastName" placeholder="Votre nom" required>
+                </label>
+                <label>
+                  <span>Prenom <strong class="required-mark">*</strong></span>
+                  <input type="text" id="clientFirstName" name="clientFirstName" placeholder="Votre prenom" required>
+                </label>
+              </div>
+              <label>
+                <span>Telephone <strong class="required-mark">*</strong></span>
+                <input type="tel" id="clientPhone" name="clientPhone" placeholder="06 00 00 00 00" required>
+              </label>
+              <label>
+                <span>Email <strong class="required-mark">*</strong></span>
+                <input type="email" id="clientEmail" name="clientEmail" placeholder="vous@email.com" required>
+              </label>
+              <label>
+                <span>Prestation <strong class="required-mark">*</strong></span>
+                <select id="serviceSelect" name="serviceSelect" required></select>
+              </label>
+              <label>
+                <span>Creneau choisi <strong class="required-mark">*</strong></span>
+                <input type="text" id="selectedSlotInput" name="selectedSlotInput" placeholder="Choisissez un creneau dans le calendrier" readonly required>
+              </label>
+              <label>
+                <span>Message complementaire</span>
+                <textarea id="clientMessage" name="clientMessage" rows="4" placeholder="Informations utiles, preferences, question..."></textarea>
+              </label>
+              <button class="primary-btn" type="submit">Confirmer mon rendez-vous</button>
+            </form>
+            <p class="data-mode-notice">
+              Toute annulation ou modification doit etre faite directement par telephone au <strong>06 18 37 33 33</strong>.
+            </p>
+            <p id="formFeedback" class="feedback" aria-live="polite"></p>
+          </section>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <template id="serviceCardTemplate">
+    <article class="service-card">
+      <div class="service-card__header">
+        <p class="service-card__family"></p>
+        <h3 class="service-card__title"></h3>
+      </div>
+      <div class="service-card__meta">
+        <span class="service-card__duration"></span>
+        <span class="service-card__price"></span>
+      </div>
+      <p class="service-card__description"></p>
+      <button class="secondary-btn" type="button">Choisir cette prestation</button>
+    </article>
+  </template>
+
+  <script>window.SALON_AS_CONFIG = {"mode":"remote","apiBaseUrl":"https://script.google.com/macros/s/AKfycbxRKXxLqL31MD7NFGHHs6xXdJppFivaqYckAAaJv1dUxSLybiufng0q_gl5J_TGqDVl/exec","timezone":"Europe/Paris"};</script>
+  <script src="client.js"></script>
 </body>
 </html>
+
