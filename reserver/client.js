@@ -174,6 +174,7 @@ async function init() {
     state.beforeAfterItems = normalizeBeforeAfterItems(bootstrap.beforeAfterItems || []);
     state.visibleTabs = normalizeVisibleTabs(bootstrap.visibleTabs);
     state.selectedServiceId = null;
+    recordVisitEvent("visit");
   } catch (error) {
     setFeedback("Connexion indisponible. Reservation impossible pour le moment. Merci de reessayer plus tard.", true);
     bookingFormEl.querySelector("button[type=submit]").disabled = true;
@@ -546,12 +547,18 @@ function populateServiceSelect() {
 }
 
 function updateSelectedService(serviceId) {
+  if (serviceId && serviceId !== state.selectedServiceId) recordVisitEvent("service", serviceId);
   state.selectedServiceId = serviceId;
   state.selectedSlot = null;
   serviceSelectEl.value = serviceId || "";
   selectedSlotInputEl.value = "";
   syncSelectedService();
   renderCalendar();
+}
+
+function recordVisitEvent(eventType, serviceId = "") {
+  if (runtimeConfig.mode !== "remote" || !runtimeConfig.apiBaseUrl) return;
+  fetch(runtimeConfig.apiBaseUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "recordVisitEvent", eventType, serviceId }) }).catch(() => {});
 }
 
 function syncSelectedService() {
